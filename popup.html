@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РКН & Вайтлист РФ Чекер</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="logo-area">
+        <span class="logo-emoji">🛡️</span>
+        <div>
+          <h1 class="logo-title">РКН & Вайтлист РФ</h1>
+          <p class="logo-subtitle">Интеллектуальная проверка трафика</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="popup-main">
+      <!-- Active Tab Status Section -->
+      <section class="active-tab-section">
+        <h2 class="section-title">Текущая вкладка</h2>
+        
+        <div id="active-tab-card" class="result-card loading-state">
+          <div class="spinner-wrapper">
+            <span class="spinner"></span>
+          </div>
+          <p class="status-loading-text">Анализ текущего маршрута вкладки...</p>
+        </div>
+      </section>
+
+      <!-- Manual Lookup Section -->
+      <section class="manual-check-section">
+        <h2 class="section-title">Быстрая проверка адреса</h2>
+        <form id="popup-lookup-form" class="lookup-form">
+          <div class="input-wrapper">
+            <span class="input-icon">🔍</span>
+            <input type="text" id="manual-ip-input" placeholder="Введите IP или домен..." required autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Проверить</button>
+        </form>
+
+        <div id="manual-lookup-results" class="results-container">
+          <!-- Results rendered dynamically here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="popup-footer">
+      <button id="open-dashboard-btn" class="btn btn-secondary btn-full btn-sm">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M3 20h9M3 4h18M3 12h18"/></svg>
+        Открыть полную панель (Dashboard)
+      </button>
+      <div class="footer-meta">
+        Offline-First IP Checker v1.0.0
+      </div>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "РКН & Вайтлист РФ Чекер",
+  "version": "1.0.0",
+  "description": "Интеллектуальная проверка IP и доменов по официальным реестрам блокировок РКН, народным базам и Вайтлисту РФ в реальном времени.",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "tabs",
+    "activeTab",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "РКН & Вайтлист РФ Чекер",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "dashboard.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

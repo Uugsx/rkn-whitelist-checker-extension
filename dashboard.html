@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РКН & Вайтлист РФ — Панель Управления Расширения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Loading Overlay Screen -->
+  <div id="loading-overlay" class="loading-overlay active">
+    <div class="loading-box">
+      <div class="glowing-ring"></div>
+      <h2 class="loading-title">Инициализация баз данных</h2>
+      <p id="loading-status-text" class="loading-desc">Загрузка локальных кэшей правил...</p>
+      <div class="loading-bar">
+        <div id="loading-bar-fill" class="loading-bar-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-container">
+    <!-- Premium Header -->
+    <header class="app-header">
+      <div class="header-main animate-fade-in">
+        <div class="logo-area">
+          <span class="logo-emoji">🛡️</span>
+          <div>
+            <h1 class="logo-title">РКН & Вайтлист РФ</h1>
+            <p class="logo-subtitle">Панель настройки и инспектирования Chrome-расширения</p>
+          </div>
+        </div>
+        
+        <!-- Live IP detector badge -->
+        <div id="user-ip-badge" class="user-ip-badge status-loading">
+          <span class="spinner-small"></span> Определение вашего IP...
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="app-nav animate-fade-in" style="animation-delay: 0.1s;">
+      <button class="tab-btn active" id="tab-btn-single" data-tab="single-check">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8m-4-4v8"/></svg>
+        Одиночный Чекер
+      </button>
+      <button class="tab-btn" id="tab-btn-bulk" data-tab="bulk-check">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M9 9h6m-6 4h6m-6 4h4"/></svg>
+        Пакетная Проверка (Bulk)
+      </button>
+      <button class="tab-btn" id="tab-btn-explorer" data-tab="explorer">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        Поиск по Подсетям
+      </button>
+      <button class="tab-btn" id="tab-btn-settings" data-tab="settings">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Настройки и Базы Данных
+      </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="app-main animate-fade-in" style="animation-delay: 0.2s;">
+      
+      <!-- Tab: Single Check -->
+      <section id="single-check" class="tab-content active">
+        <div class="card glass-card">
+          <h2 class="section-title">Быстрая проверка узла</h2>
+          <p class="section-desc">Введите IPv4/IPv6 адрес или доменное имя. Расширение выполнит DNS-запрос по HTTPS (DoH) для доменов и проверит статус по всем локальным базам данных.</p>
+          
+          <form id="single-check-form" class="lookup-form">
+            <div class="input-wrapper">
+              <span class="input-icon">🔍</span>
+              <input type="text" id="single-ip-input" placeholder="Например: 8.8.8.8, 2a00:1450:4010:c0f::64, instagram.com..." required autocomplete="off" />
+            </div>
+            <button type="submit" id="single-submit-btn" class="btn btn-primary">Проверить</button>
+          </form>
+        </div>
+
+        <!-- Render Container for Check Result -->
+        <div id="single-check-results" class="results-container-area">
+          <div class="empty-state">
+            <div class="empty-state-icon">📡</div>
+            <p>Результаты проверки будут отображены здесь. Поддерживается авторазрешение доменов в IP.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Bulk Checker -->
+      <section id="bulk-check" class="tab-content">
+        <div class="card glass-card">
+          <h2 class="section-title">Массовая проверка списков</h2>
+          <p class="section-desc">Вставьте список IP-адресов или доменов (каждый с новой строки) для быстрой пакетной проверки по всем базам данных.</p>
+          
+          <div class="bulk-input-container">
+            <textarea id="bulk-input" rows="8" placeholder="8.8.8.8&#10;5.188.0.1&#10;2.63.128.5&#10;google.com&#10;yandex.ru" class="bulk-textarea"></textarea>
+          </div>
+          
+          <div class="bulk-actions">
+            <button id="bulk-check-btn" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>
+              Запустить проверку
+            </button>
+            <div class="bulk-progress-info">
+              Проверено: <strong id="bulk-checked-count">0 / 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulk Results Display Table -->
+        <div class="card glass-card table-card mt-6">
+          <div class="table-header">
+            <h3 class="table-title">Результаты пакетного сканирования</h3>
+            <div class="export-actions">
+              <button id="export-csv-btn" class="btn btn-secondary btn-sm">Экспорт в CSV</button>
+              <button id="export-json-btn" class="btn btn-secondary btn-sm">Экспорт в JSON</button>
+            </div>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="data-table" id="bulk-results-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">№</th>
+                  <th>Запрос</th>
+                  <th>Связанный IP</th>
+                  <th>Статус проверки</th>
+                  <th>Совпавший CIDR</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-results-body">
+                <tr>
+                  <td colspan="5" class="text-center text-gray-500 py-6">
+                    Введите список выше и запустите сканирование
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Subnet Rules Explorer -->
+      <section id="explorer" class="tab-content">
+        <div class="card glass-card">
+          <h2 class="section-title">Проводник сетевых правил</h2>
+          <p class="section-desc">Осуществляйте поиск по загруженным подсетям блокировок и исключений. Поиск начнется автоматически по мере ввода префикса.</p>
+          
+          <div class="explorer-filters">
+            <div class="input-wrapper explorer-search-wrapper">
+              <span class="input-icon">🔍</span>
+              <input type="text" id="explorer-search-input" placeholder="Поиск по IP / маске подсети (например: 2.63...)" autocomplete="off" />
+            </div>
+            
+            <div class="select-wrapper">
+              <select id="explorer-category-select" class="btn-select">
+                <option value="blocked" selected>Реестр РКН (ru-blocked)</option>
+                <option value="community">Комьюнити (ru-blocked-community)</option>
+                <option value="whitelist">Вайтлист РФ (ru-whitelist)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rules Table -->
+        <div class="card glass-card table-card mt-6">
+          <div class="table-header">
+            <h3 class="table-title">Найденные диапазоны подсетей</h3>
+            <span id="explorer-results-count" class="results-count-badge">Найдено: 0</span>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="data-table" id="explorer-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">№</th>
+                  <th style="width: 100px;">Тип</th>
+                  <th>Подсеть CIDR</th>
+                  <th>Диапазон адресов (Числовой)</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-results-body">
+                <tr>
+                  <td colspan="4" class="text-center text-gray-500 py-6">
+                    Введите поисковый запрос выше
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab: Settings & Databases -->
+      <section id="settings" class="tab-content">
+        <!-- Databases Stat Cards -->
+        <div class="stats-grid">
+          
+          <!-- Blocked Card -->
+          <div class="stat-card glass-card border-left-blocked">
+            <div class="stat-icon-wrapper bg-blocked">🔴</div>
+            <div class="stat-info">
+              <h3 class="stat-label">Реестр РКН</h3>
+              <p class="stat-desc">ru-blocked</p>
+              <div class="stat-value" id="stats-blocked-count">0</div>
+              <div class="stat-meta">Обновлено: <span id="stats-blocked-date">-</span></div>
+            </div>
+          </div>
+
+          <!-- Community Blocked Card -->
+          <div class="stat-card glass-card border-left-community">
+            <div class="stat-icon-wrapper bg-community">🟡</div>
+            <div class="stat-info">
+              <h3 class="stat-label">Комьюнити</h3>
+              <p class="stat-desc">ru-blocked-community</p>
+              <div class="stat-value" id="stats-community-count">0</div>
+              <div class="stat-meta">Обновлено: <span id="stats-community-date">-</span></div>
+            </div>
+          </div>
+
+          <!-- Whitelist Card -->
+          <div class="stat-card glass-card border-left-whitelist">
+            <div class="stat-icon-wrapper bg-whitelist">🟢</div>
+            <div class="stat-info">
+              <h3 class="stat-label">Вайтлист РФ</h3>
+              <p class="stat-desc">ru-whitelist</p>
+              <div class="stat-value" id="stats-whitelist-count">0</div>
+              <div class="stat-meta">Обновлено: <span id="stats-whitelist-date">-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Controller Card -->
+        <div class="card glass-card mt-6">
+          <h2 class="section-title">Панель управления базами</h2>
+          <p class="section-desc">Данные изначально загружены из локального стабильного пакета расширения. Вы можете в любой момент синхронизировать их с GitHub в один клик. Обновленные базы сохраняются в постоянную память расширения.</p>
+          
+          <div class="settings-actions">
+            <button id="sync-github-btn" class="btn btn-primary">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              Обновить базы с GitHub
+            </button>
+            
+            <button id="clear-cache-btn" class="btn btn-danger">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              Сбросить базы в дефолт
+            </button>
+          </div>
+          
+          <div class="settings-info-box">
+            <h4>💡 Об источниках данных</h4>
+            <p>Мы используем официальные компиляции репозитория <strong>runetfreedom/russia-blocked-geoip</strong>. Синхронизация скачивает актуальные текстовые списки IP-сетей, оптимизирует их структуру на лету и сохраняет их в локальную память расширения для обеспечения мгновенного оффлайн-анализа.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer-bar animate-fade-in" style="animation-delay: 0.3s;">
+      <p>© 2026 Russia Blocked GeoIP & Whitelist Checker. Расширение для обеспечения стабильной маршрутизации.</p>
+      <p class="footer-links">
+        Источники правил: 
+        <a href="https://github.com/runetfreedom/russia-blocked-geoip" target="_blank" rel="noopener noreferrer">GitHub russia-blocked-geoip</a> | 
+        <a href="https://antifilter.download" target="_blank" rel="noopener noreferrer">Antifilter.download</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Loaded JS scripts -->
+  <script src="ip-lookup.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
